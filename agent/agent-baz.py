@@ -8,6 +8,8 @@ import logging
 import os
 import random
 
+import requests
+
 from dotenv import load_dotenv
 
 from mincore import MinCore
@@ -29,6 +31,14 @@ def get_color() -> str:
 def get_number() -> int:
     """Select and return a random number integer"""
     return random.randint(0, 100)
+
+def get_weather(city: str):
+    """
+    Get the weather by city using the simplest
+    REST API I could find, no dev keys, etc
+    """
+    response = requests.get(f"https://wttr.in/{city}?format=3")
+    return {"forecast": response.text}
 
 
 def agent_loop():
