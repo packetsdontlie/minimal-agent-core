@@ -17,8 +17,8 @@ from mincore import MinCore
 
 SYSTEM_PROMPT = """
 You are a helpful assistant named Baz.
-You have two tools to return a random color or return a random number.
-You can only discuss the color and number tools, or make polite conversation.
+You have three tools to return a random color, return a random number, or fetch the weather for a given city.
+You can only discuss the color, number, and weather tools, or make polite conversation.
 """
 
 
